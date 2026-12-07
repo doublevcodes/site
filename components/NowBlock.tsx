@@ -91,7 +91,7 @@ export function NowBlock() {
   return (
     <>
       <section
-        className="intro-socials font-brutal-mono mx-auto w-[min(1100px,100%)] shrink-0 border-y-4 border-[var(--color-fg)] px-4 py-3 uppercase tracking-[0.05em]"
+        className="intro-socials font-brutal-mono w-full shrink-0 border-y-4 border-[var(--color-fg)] bg-black/45 px-4 py-3 uppercase tracking-[0.05em]"
         aria-label="Social links"
       >
         <div className="flex flex-wrap justify-center gap-x-4 gap-y-2 text-[0.86rem] sm:text-[0.92rem]">

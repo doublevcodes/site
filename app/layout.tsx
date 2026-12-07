@@ -3,6 +3,7 @@ import { Bebas_Neue } from "next/font/google";
 import "./globals.css";
 import { Hotkeys } from "@/components/Hotkeys";
 import { SiteHeader } from "@/components/SiteHeader";
+import { SITE_DESCRIPTION } from "@/lib/home";
 
 const bebas = Bebas_Neue({
   variable: "--font-display",
@@ -12,7 +13,7 @@ const bebas = Bebas_Neue({
 
 export const metadata: Metadata = {
   title: "VIVAAN",
-  description: "18. London. Already building.",
+  description: SITE_DESCRIPTION,
 };
 
 export const viewport: Viewport = {

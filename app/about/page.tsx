@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { AboutBioScroller } from "@/components/AboutBioScroller";
 import { AboutScrollHint } from "@/components/AboutScrollHint";
 import { AboutTiltSlab } from "@/components/AboutTiltSlab";
 import { BrutalScrollReveal, BrutalStaggerItem } from "@/components/BrutalScrollReveal";
-import { ABOUT_LEAD, EDUCATION, STACK } from "@/lib/about";
+import { MisregBackground } from "@/components/MisregBackground";
+import { ABOUT_BODY, ABOUT_LEAD, EDUCATION, NOW, STACK } from "@/lib/about";
 
 export const metadata: Metadata = {
   title: "About · VIVAAN",
@@ -16,10 +18,17 @@ const sectionBodyClass =
 const sectionTitleClass =
   "font-display m-0 text-[clamp(1.75rem,4.5vw,3rem)] leading-none uppercase tracking-[0.02em]";
 
+const slabClass =
+  "w-full border-4 border-[var(--color-fg)] bg-[var(--color-bg)] px-[clamp(1.25rem,3vw,2.5rem)] py-[clamp(1.25rem,3vw,2.25rem)] shadow-[12px_12px_0_var(--color-fg)]";
+
+const chipClass =
+  "font-brutal-mono inline-block border-2 border-[var(--color-fg)] bg-[var(--color-bg)] px-2.5 py-1 text-[0.68rem] uppercase tracking-[0.08em] sm:text-[0.75rem]";
+
 export default function AboutPage() {
   return (
-    <main className="min-h-screen px-[clamp(1rem,4vw,4rem)] pb-[clamp(2rem,5vw,4rem)]">
-      <div className="mx-auto flex w-full max-w-[1100px] flex-col gap-[clamp(1.5rem,4vw,2.5rem)] pt-[clamp(5rem,9vw,7rem)] pb-12">
+    <main className="relative min-h-screen overflow-x-clip px-[clamp(1rem,4vw,4rem)]">
+      <MisregBackground />
+      <div className="relative z-[1] mx-auto flex w-full max-w-[1100px] flex-col gap-[clamp(1.5rem,4vw,2.5rem)] pt-[clamp(5rem,9vw,7rem)]">
         <div className="flex min-h-[max(min(68vh,640px),calc(100dvh-clamp(5rem,9vw,7rem)-clamp(1.5rem,4vw,2.5rem)))] w-full flex-col items-stretch pb-[clamp(0.35rem,1.5vw,0.85rem)]">
           <div className="flex min-h-0 flex-1 flex-col items-center justify-center">
             <section className="w-full" aria-labelledby="about-heading">
@@ -59,10 +68,39 @@ export default function AboutPage() {
           <AboutScrollHint />
         </div>
 
-        <BrutalScrollReveal
-          className="w-full border-4 border-[var(--color-fg)] bg-[var(--color-bg)] px-[clamp(1.25rem,3vw,2.5rem)] py-[clamp(1.25rem,3vw,2.25rem)] shadow-[12px_12px_0_var(--color-fg)]"
-          aria-labelledby="about-education-heading"
+        <AboutBioScroller
+          paragraphs={ABOUT_BODY}
+          bodyClassName={sectionBodyClass}
+          titleClassName={sectionTitleClass}
+          slabClassName={slabClass}
         >
+          {NOW.length > 0 ? (
+            <BrutalScrollReveal className={slabClass} aria-labelledby="about-now-heading">
+              <h2 id="about-now-heading" className={`brutal-reveal-block-title ${sectionTitleClass}`}>
+                Now
+              </h2>
+              <div className="mt-6 border-t-4 border-[var(--color-fg)]">
+                {NOW.map((entry, index) => (
+                  <BrutalStaggerItem
+                    key={`${entry.title}-${index}`}
+                    as="article"
+                    index={index}
+                    className="border-b-4 border-[var(--color-fg)] py-5 last:border-b-0"
+                  >
+                    <h3 className="font-display m-0 text-[1.35rem] leading-tight uppercase sm:text-[1.5rem]">
+                      {entry.title}
+                    </h3>
+                    <p className={`${sectionBodyClass} mt-3 max-w-[68ch]`}>{entry.detail}</p>
+                  </BrutalStaggerItem>
+                ))}
+              </div>
+            </BrutalScrollReveal>
+          ) : null}
+
+          <BrutalScrollReveal
+            className={slabClass}
+            aria-labelledby="about-education-heading"
+          >
           <h2
             id="about-education-heading"
             className={`brutal-reveal-block-title ${sectionTitleClass}`}
@@ -92,31 +130,39 @@ export default function AboutPage() {
                     {entry.qualification}
                   </p>
                 ) : null}
+                {entry.subjects && entry.subjects.length > 0 ? (
+                  <ul className="m-0 mt-3 flex list-none flex-wrap gap-2 p-0">
+                    {entry.subjects.map((subject) => (
+                      <li key={subject}>
+                        <span className={chipClass}>{subject}</span>
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
                 {entry.details ? (
                   <p className={`${sectionBodyClass} mt-3 max-w-[68ch]`}>{entry.details}</p>
                 ) : null}
               </BrutalStaggerItem>
             ))}
           </div>
-        </BrutalScrollReveal>
+          </BrutalScrollReveal>
 
-        <BrutalScrollReveal
-          className="w-full border-4 border-[var(--color-fg)] bg-[var(--color-bg)] px-[clamp(1.25rem,3vw,2.5rem)] py-[clamp(1.25rem,3vw,2.25rem)] shadow-[12px_12px_0_var(--color-fg)]"
-          aria-labelledby="about-stack-heading"
-        >
+          <BrutalScrollReveal
+            className={slabClass}
+            aria-labelledby="about-stack-heading"
+          >
           <h2 id="about-stack-heading" className={`brutal-reveal-block-title ${sectionTitleClass}`}>
             Stack
           </h2>
           <ul className="m-0 mt-6 flex list-none flex-wrap gap-2 border-t-4 border-[var(--color-fg)] p-0 pt-6">
             {STACK.map((item, chipIndex) => (
               <BrutalStaggerItem key={item} as="li" index={chipIndex}>
-                <span className="font-brutal-mono inline-block border-2 border-[var(--color-fg)] bg-[var(--color-bg)] px-2.5 py-1 text-[0.68rem] uppercase tracking-[0.08em] sm:text-[0.75rem]">
-                  {item}
-                </span>
+                <span className={chipClass}>{item}</span>
               </BrutalStaggerItem>
             ))}
           </ul>
-        </BrutalScrollReveal>
+          </BrutalScrollReveal>
+        </AboutBioScroller>
       </div>
     </main>
   );

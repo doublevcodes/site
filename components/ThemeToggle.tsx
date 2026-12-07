@@ -54,12 +54,12 @@ export function ThemeToggle() {
   };
 
   return (
-    <div className="group font-brutal-mono flex shrink-0 items-center gap-1 md:gap-2 text-[0.9rem] uppercase tracking-[0.08em]">
+    <div className="group font-brutal-mono flex shrink-0 items-center gap-2 text-[0.9rem] uppercase tracking-[0.08em]">
       <button
         type="button"
         onClick={toggleTheme}
         aria-label="Cycle color theme: system, light, and dark"
-        className="coarse-tap-link cursor-pointer border-2 border-transparent px-2 py-1 text-[0.78rem] leading-none hover:underline"
+        className="coarse-tap-link inline-flex h-[1.4rem] cursor-pointer items-center border-2 border-transparent px-2 text-[0.9rem] leading-none hover:underline"
       >
         {isReady ? `MODE: ${preference}` : "MODE"}
       </button>

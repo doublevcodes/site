@@ -95,6 +95,31 @@ body {
   box-shadow: inset 0 2px 5px rgb(0 0 0 / 0.14);
 }
 
+/*
+ * Header nav number badges: keep the raised keycap chrome, but never
+ * translate on “active route” so they stay aligned with the label.
+ */
+.keycap-nav-hint {
+  flex-shrink: 0;
+}
+
+.keycap-nav-hint-active {
+  background: var(--color-fg);
+  color: var(--color-bg);
+  /* Keep raised lip — only invert fill for the current page */
+  border-bottom-width: 4px;
+  transform: none;
+  box-shadow:
+    0 2px 0 color-mix(in srgb, var(--color-fg) 35%, transparent),
+    inset 0 1px 0 color-mix(in srgb, white 10%, transparent);
+}
+
+:root[data-theme="light"] .keycap-nav-hint-active {
+  box-shadow:
+    0 2px 0 color-mix(in srgb, var(--color-fg) 28%, transparent),
+    inset 0 1px 0 color-mix(in srgb, white 18%, transparent);
+}
+
 .keycap-hotkey {
   cursor: pointer;
 }
@@ -141,6 +166,151 @@ body {
     justify-content: center;
     min-height: 2.75rem;
     padding: 0.35rem 0.65rem;
+  }
+}
+
+/* Print-shop misregistration: full-bleed behind the home page. */
+.hero-misreg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  min-height: 100%;
+}
+
+.hero-misreg-plate,
+.hero-misreg-marks {
+  position: absolute;
+  /* Oversized so plate translate offsets don't leave empty clipped edges */
+  inset: -18px;
+  pointer-events: none;
+}
+
+.hero-misreg-plate {
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0,
+      transparent calc(28px - 1px),
+      currentColor calc(28px - 1px),
+      currentColor 28px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0,
+      transparent calc(28px - 1px),
+      currentColor calc(28px - 1px),
+      currentColor 28px
+    );
+  opacity: 0.22;
+}
+
+.hero-misreg-plate--cyan {
+  color: #00a3c8;
+  transform: translate(-5px, -3px);
+  mix-blend-mode: multiply;
+}
+
+.hero-misreg-plate--magenta {
+  color: #d10078;
+  transform: translate(5px, 4px);
+  mix-blend-mode: multiply;
+}
+
+.hero-misreg-marks {
+  opacity: 0.38;
+  background-repeat: no-repeat;
+  background-size:
+    18px 18px,
+    18px 18px,
+    18px 18px,
+    18px 18px,
+    22px 1px,
+    1px 22px,
+    22px 1px,
+    1px 22px,
+    22px 1px,
+    1px 22px,
+    22px 1px,
+    1px 22px;
+  background-position:
+    1.25rem 1.25rem,
+    calc(100% - 1.25rem - 18px) 1.25rem,
+    1.25rem calc(100% - 1.25rem - 18px),
+    calc(100% - 1.25rem - 18px) calc(100% - 1.25rem - 18px),
+    calc(1.25rem + 9px - 11px) calc(1.25rem + 9px),
+    calc(1.25rem + 9px) calc(1.25rem + 9px - 11px),
+    calc(100% - 1.25rem - 18px + 9px - 11px) calc(1.25rem + 9px),
+    calc(100% - 1.25rem - 18px + 9px) calc(1.25rem + 9px - 11px),
+    calc(1.25rem + 9px - 11px) calc(100% - 1.25rem - 18px + 9px),
+    calc(1.25rem + 9px) calc(100% - 1.25rem - 18px + 9px - 11px),
+    calc(100% - 1.25rem - 18px + 9px - 11px) calc(100% - 1.25rem - 18px + 9px),
+    calc(100% - 1.25rem - 18px + 9px) calc(100% - 1.25rem - 18px + 9px - 11px);
+  background-image:
+    radial-gradient(circle, transparent 5px, currentColor 5px, currentColor 6px, transparent 7px),
+    radial-gradient(circle, transparent 5px, currentColor 5px, currentColor 6px, transparent 7px),
+    radial-gradient(circle, transparent 5px, currentColor 5px, currentColor 6px, transparent 7px),
+    radial-gradient(circle, transparent 5px, currentColor 5px, currentColor 6px, transparent 7px),
+    linear-gradient(currentColor, currentColor),
+    linear-gradient(currentColor, currentColor),
+    linear-gradient(currentColor, currentColor),
+    linear-gradient(currentColor, currentColor),
+    linear-gradient(currentColor, currentColor),
+    linear-gradient(currentColor, currentColor),
+    linear-gradient(currentColor, currentColor),
+    linear-gradient(currentColor, currentColor);
+}
+
+.hero-misreg-marks--cyan {
+  color: #00a3c8;
+  transform: translate(-6px, -4px);
+  mix-blend-mode: multiply;
+}
+
+.hero-misreg-marks--magenta {
+  color: #d10078;
+  transform: translate(6px, 5px);
+  mix-blend-mode: multiply;
+}
+
+:root[data-theme="dark"] .hero-misreg-plate--cyan,
+:root:not([data-theme="light"]) .hero-misreg-plate--cyan {
+  color: #5ad4ef;
+  mix-blend-mode: screen;
+  opacity: 0.16;
+}
+
+:root[data-theme="dark"] .hero-misreg-plate--magenta,
+:root:not([data-theme="light"]) .hero-misreg-plate--magenta {
+  color: #ff6eb5;
+  mix-blend-mode: screen;
+  opacity: 0.16;
+}
+
+:root[data-theme="dark"] .hero-misreg-marks--cyan,
+:root:not([data-theme="light"]) .hero-misreg-marks--cyan {
+  color: #5ad4ef;
+  mix-blend-mode: screen;
+  opacity: 0.28;
+}
+
+:root[data-theme="dark"] .hero-misreg-marks--magenta,
+:root:not([data-theme="light"]) .hero-misreg-marks--magenta {
+  color: #ff6eb5;
+  mix-blend-mode: screen;
+  opacity: 0.28;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-misreg-plate--cyan,
+  .hero-misreg-marks--cyan {
+    transform: translate(-3px, -2px);
+  }
+
+  .hero-misreg-plate--magenta,
+  .hero-misreg-marks--magenta {
+    transform: translate(3px, 2px);
   }
 }
 
@@ -248,16 +418,12 @@ body {
     width: clamp(118px, 36vw, 200px);
   }
 
-  .hero-slab-text {
-    padding-top: clamp(0.65rem, 2.8vw, 1.35rem);
-  }
-
   .hero-slab-subtitle {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 0.35rem;
-    max-width: min(100%, 22rem);
+    gap: 0.45rem;
+    max-width: min(100%, 28rem);
     margin-inline: auto;
   }
 
@@ -269,33 +435,6 @@ body {
     display: block;
     width: 100%;
     text-align: center;
-  }
-}
-
-@media (min-width: 760px) {
-  .hero-slab-content {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) clamp(130px, 22vw, 220px);
-    align-items: end;
-    gap: clamp(1.35rem, 3.2vw, 2.75rem);
-    text-align: start;
-  }
-
-  .hero-slab-text {
-    grid-column: 1;
-    grid-row: 1;
-    align-items: stretch;
-    text-align: start;
-    margin-top: 0;
-    padding-top: 0;
-  }
-
-  .hero-photo-wrap {
-    grid-column: 2;
-    grid-row: 1;
-    justify-self: end;
-    align-self: start;
-    width: clamp(130px, 22vw, 220px);
   }
 }
 
@@ -577,6 +716,10 @@ body {
   100% {
     opacity: 0.88;
   }
+}
+
+.about-bio-scroller-panel {
+  width: 100%;
 }
 
 @media (prefers-reduced-motion: reduce) {

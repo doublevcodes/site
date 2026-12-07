@@ -22,5 +22,23 @@
     "type": "hackathon",
     "placement": 1,
     "repo": "https://github.com/doublevcodes/plato"
+  },
+  {
+    "slug": "fifteen",
+    "title": "Fifteen",
+    "description": "browser-automated UK rail delay repay claims",
+    "type": "hackathon",
+    "placement": 2,
+    "url": "https://fifteen-kohl.vercel.app",
+    "repo": "https://github.com/doublevcodes/fifteen"
+  },
+  {
+    "slug": "ukko",
+    "title": "Ukko",
+    "description": "buying agent for Junction 2026",
+    "type": "hackathon",
+    "placement": 3,
+    "url": "https://ukko-delta.vercel.app",
+    "repo": "https://github.com/doublevcodes/ukko"
   }
 ]
